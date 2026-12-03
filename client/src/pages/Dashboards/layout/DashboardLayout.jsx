@@ -18,6 +18,7 @@ import { FaStethoscope } from "react-icons/fa6";
 import logoOnDark from "../../../assets/logo/logo-on-dark.svg"
 import { MdLogout } from "react-icons/md";
 import { useAuth } from '../../../context/AuthContext';
+import Avatar from '../../../componenets/Avatar';
 
 
 
@@ -65,8 +66,8 @@ const ROLE_LABEL = {
     admin: "Administrator"
 }
 
-function DashboardLayout({role}) {
-    const {user, logout} = useAuth();
+function DashboardLayout({ role }) {
+    const { user, logout } = useAuth();
     const [open, setOpen] = useState(false);
     const menu = ASIDEMENUS[role]
 
@@ -82,28 +83,35 @@ function DashboardLayout({role}) {
             </header>
             <aside id='dash-sidebar' className={`dash-side ${open ? 'open' : ''}`}>
                 <Link to={"/"} className='dash-logo'>
-                    <img src={logoOnDark} alt="CareBook logo"/>
+                    <img src={logoOnDark} alt="CareBook logo" />
                 </Link>
-                <p className="side-heading">{menu.heading}</p>
+                <p className="dash-side-heading">{menu.heading}</p>
                 <nav className="dash-nav">
                     {
                         menu.items.map((item) => {
                             const MenuIcon = item.icon;
                             return (
-                            <NavLink to={item.to} key={item.to}>
-                              {MenuIcon && <MenuIcon size={18} />}
-                              <span>{item.label}</span>
-                              </NavLink>
+                                <NavLink to={item.to} key={item.to}>
+                                    {MenuIcon && <MenuIcon size={18} />}
+                                    <span>{item.label}</span>
+                                </NavLink>
                             )
                         })
                     }
                 </nav>
-                <button className="dash-logout" onClick={logout}>
-                  <MdLogout />
-                </button>
+                <div className="dash-me">
+                   {role === 'doctor' ? ( <Avatar name={user.name} color={"blue"}/>) : ( <Avatar name={user.name} color={"orange"}/>)}
+                    <div className="dash-me-text">
+                        <strong>{role === 'doctor' ? `Dr ${user.name}` : user.name}</strong>
+                        <span>{ROLE_LABEL[role]}</span>
+                    </div>
+                    <button className="dash-logout" onClick={logout} title='logout'>
+                        <MdLogout />
+                        <span className='sr-only'>Log out</span>
+                    </button>
+                </div>
             </aside>
             <main className="dash-main">
-                
             </main>
         </div>
 

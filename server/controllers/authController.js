@@ -3,7 +3,7 @@ import jwt from 'jsonwebtoken';
 import User from '../models/User.js'
 import Doctor from '../models/doctorModel.js';
 //import { ApiError } from '../utils/ApiError.js';
-//import { sendEmail } from '../utils/sendEmail.js';
+import { sendEmail } from '../utils/sendEmail.js';
 
 const signToken = (user) =>
   jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
@@ -90,11 +90,11 @@ export async function forgotPassword(req, res) {
     user.resetTokenExpires = new Date(Date.now() + 30 * 60 * 1000);
     await user.save();
     const link = `${process.env.CLIENT_URL}/reset-password/${token}`;
-    // await sendEmail({
-    //   to: user.email,
-    //   subject: 'Reset your CareBook password',
-    //   text: `Use this link within 30 minutes to reset your password:\n${link}`,
-    // });
+     await sendEmail({
+      to: user.email,
+      subject: 'Reset your CareBook password',
+     text: `Use this link within 30 minutes to reset your password:\n${link}`,
+     });
   }
   res.json({ message: 'If that email has an account, a reset link is on its way' });
 }

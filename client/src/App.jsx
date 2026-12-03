@@ -16,6 +16,7 @@ import DoctorDashboard from './pages/Dashboards/DoctorDashboard'
 import { useAuth } from './context/AuthContext'
 import  ProtectedRoute from "./componenets/ProtectedRoute.jsx"
 import DashboardLayout from './pages/Dashboards/layout/DashboardLayout.jsx'
+import "./App.css";
 
 function DashboardRedirect() {
   const { user } = useAuth();
@@ -46,7 +47,7 @@ function App() {
           <Route path='/login' element={<Login />} />
           <Route path='/register' element={<Register />} />
           <Route path='/forgot-password' element={<ForgotPassword />} />
-          <Route path='/reset-password' element={<ResetPassword />} />
+          <Route path='/reset-password/:token' element={<ResetPassword />} />
 
           {/* Requires sign-in, then redirects the user to their role dashboard */}
           <Route element={<ProtectedRoute />}>
