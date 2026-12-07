@@ -1,8 +1,7 @@
-
-import './App.css'
-import { Routes, Route, Navigate, Outlet } from 'react-router-dom'
-import Header from './componenets/Header'
-import Footer from './componenets/Footer'
+import './App.css';
+import { Routes, Route, Navigate, Outlet} from 'react-router-dom'
+import Header from './components/Header.jsx'
+import Footer from './components/Footer.jsx'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import NotFound from './pages/NotFound'
@@ -11,34 +10,33 @@ import DoctorProfile from './pages/DoctorProfile'
 import ForgotPassword from './pages/ForgotPassword'
 import HomePage from './pages/Home'
 import AdminDashboard from './pages/Dashboards/AdminDashboard'
-import PatientDashboard from './pages/Dashboards/PatientDashboard'
-import DoctorDashboard from './pages/Dashboards/DoctorDashboard'
+import  { PatientAppointments, PatientNotes, PatientOverview, PatientPayments } from './pages/Dashboards/PatientDashboard.jsx'
+import { DoctorEarnings, DoctorOverview, DoctorProfilePage, DoctorSchedule } from './pages/Dashboards/DoctorDashboard'
 import { useAuth } from './context/AuthContext'
-import  ProtectedRoute from "./componenets/ProtectedRoute.jsx"
+import ProtectedRoute  from "./components/ProtectedRoute"
 import DashboardLayout from './pages/Dashboards/layout/DashboardLayout.jsx'
-import "./App.css";
+
 
 function DashboardRedirect() {
-  const { user } = useAuth();
+  const {user} = useAuth();
   return <Navigate to={`/${user.role}`} replace />
 }
 
 function PublicLayout() {
   return (
     <>
-      <Header />
-      <main className="container">
-        <Outlet />
-      </main>
-      <Footer />
+    <Header />
+    <main className="container">
+      <Outlet />
+    </main>
+    <Footer />
     </>
   );
 }
 
 function App() {
 
-
-  return (
+return (
     <>
       <Routes>
         {/*Wrap public pages with the shared Header and Footer components */}
@@ -60,32 +58,36 @@ function App() {
         </Route>
 
         {/* Restricts all patient dashboard pages to users with the patient role. */}
-        <Route element={<ProtectedRoute role={['patient']} />}>
+        <Route element={<ProtectedRoute roles={['patient']} />}>
           <Route path='/patient' element={<DashboardLayout role='patient' />}>
-
+             <Route index element={<PatientOverview />}/>
+             <Route path="appointmenst" element={<PatientAppointments />}/>
+             <Route path="notes"element={<PatientNotes/>}/>
+             <Route path="payments" element={<PatientPayments />}/>
           </Route>
-
         </Route>
 
         {/* Restricts all doctor dashboard pages to users with the doctor role. */}
-        <Route element={<ProtectedRoute role={['doctor']} />}>
+        <Route element={<ProtectedRoute roles={['doctor']} />}>
           <Route path='/doctor' element={<DashboardLayout role='doctor' />}>
-
+             <Route index element={<DoctorOverview />}/>
+             <Route path="schedule" element={<DoctorSchedule />}/>
+             <Route path="profile" element={<DoctorProfilePage/>}/>
+             <Route path="earnings" element={<DoctorEarnings />}/>
           </Route>
 
         </Route>
 
         {/* Restricts all admin dashboard pages to users with the admin role. */}
-        <Route element={<ProtectedRoute role={['admin']} />}>
-          <Route path='/admin' element={<DashboardLayout role='admin' />}>
-
-          </Route>
-
+        <Route element={<ProtectedRoute roles={['admin']} />}>
+          <Route path='/admin' element={<DashboardLayout role='admin' />}/>
         </Route>
+
+    
       </Routes>
 
     </>
   )
 }
 
-export default App
+export default App;

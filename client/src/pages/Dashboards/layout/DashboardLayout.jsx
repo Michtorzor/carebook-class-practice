@@ -1,5 +1,5 @@
 import React from 'react'
-import { Link, NavLink } from "react-router-dom"
+import { Link, NavLink, Outlet} from "react-router-dom"
 import logo from "../../../assets/logo/logo.svg"
 import { useState } from 'react'
 import { IoMdMenu } from "react-icons/io";
@@ -18,7 +18,7 @@ import { FaStethoscope } from "react-icons/fa6";
 import logoOnDark from "../../../assets/logo/logo-on-dark.svg"
 import { MdLogout } from "react-icons/md";
 import { useAuth } from '../../../context/AuthContext';
-import Avatar from '../../../componenets/Avatar';
+import Avatar from '../../../components/Avatar';
 
 
 
@@ -44,7 +44,7 @@ const ASIDEMENUS = {
             { to: "/doctor/schedule", label: "Schedule", icon: CiCalendar },
             { to: "/doctor/profile", label: "Profile & Availability", icon: FaRegClock },
             { to: "/doctor/notes", label: "Visit notes", icon: BsFillChatRightTextFill },
-            { to: "/earnings", label: "Earnings", icon: RiMoneyCnyCircleLine },
+            { to: "/doctor/earnings", label: "Earnings", icon: RiMoneyCnyCircleLine },
         ]
     },
     admin: {
@@ -112,6 +112,7 @@ function DashboardLayout({ role }) {
                 </div>
             </aside>
             <main className="dash-main">
+                <Outlet />
             </main>
         </div>
 

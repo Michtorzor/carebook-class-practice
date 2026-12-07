@@ -62,7 +62,7 @@ function Register() {
   text={isDoctor ? "Set your own hours and fee. An admin checks your MDCN licence before your profile goes live" : "Book a real open slot, pay securely with Paystack and keep your visit notes in one place."}>
      <form onSubmit={handleSubmit}>
         <h1>Create your account</h1>
-        <p className="muted">Choose how you'll use CareBook.</p>
+        <p className="muted">Choose how you'll use CareBook.</p>````
         <fieldset className="role-cards">
           <legend className="sr-only">I am a</legend>
           <label className={!isDoctor ? 'on' : ''}>
@@ -70,8 +70,8 @@ function Register() {
             <strong>I'm a patient</strong>
             <span>Book and pay for appointments</span>
           </label>
-           <label className={isDoctor ? 'on' : ''} checked={isDoctor} onChange={update}>
-            <input type="radio" name="role" value={"doctor"} />
+           <label className={isDoctor ? 'on' : ''} >
+            <input type="radio" name="role" value={"doctor"} checked={isDoctor} onChange={update}/>
             <strong>I'm a doctor</strong>
             <span>Needs admins approval</span>
           </label>
