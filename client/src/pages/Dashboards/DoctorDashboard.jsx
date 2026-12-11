@@ -15,6 +15,9 @@ import { GoAlertFill } from "react-icons/go";
 import { FiClock } from "react-icons/fi";
 import { FaRegCalendarAlt } from "react-icons/fa";
 import { CgNotes } from "react-icons/cg";
+import { FaPlus } from "react-icons/fa";
+import { FaChevronLeft} from "react-icons/fa";
+import { FaChevronRight} from "react-icons/fa";
 
 
 
@@ -140,9 +143,9 @@ function DayTimeline({ doctor, appointments, onChanged }) {
       title={`${label}, ${formatDate(date, { day: 'numeric', month: 'long' })}`}
       action={(
         <div className="row day-nav">
-          <button type="button" className="btn secondary btn-sm icon-btn" aria-label="Previous day" onClick={() => setDate(addDays(date, -1))}><Icon name="chevronLeft" /></button>
+          <button type="button" className="btn secondary btn-sm icon-btn" aria-label="Previous day" onClick={() => setDate(addDays(date, -1))}><FaChevronLeft /></button>
           <button type="button" className="btn secondary btn-sm" disabled={date === today} onClick={() => setDate(today)}>Today</button>
-          <button type="button" className="btn secondary btn-sm icon-btn" aria-label="Next day" onClick={() => setDate(addDays(date, 1))}><Icon name="chevronRight" /></button>
+          <button type="button" className="btn secondary btn-sm icon-btn" aria-label="Next day" onClick={() => setDate(addDays(date, 1))}><FaChevronRight /></button>
         </div>
       )}
     >
@@ -177,7 +180,7 @@ function DayTimeline({ doctor, appointments, onChanged }) {
                   </>
                 ) : (
                   <>
-                    <span className="avatar avatar-sm empty" aria-hidden="true"><Icon name="plus" size={14} /></span>
+                    <span className="avatar avatar-sm empty" aria-hidden="true"><FaPlus /></span>
                     <span className="tl-who"><strong className="muted">{state === 'past' ? 'Not booked' : 'Open slot'}</strong></span>
                     <Pill status={state === 'past' ? 'grey' : 'open'}>{state === 'past' ? 'Passed' : 'Available'}</Pill>
                     <span className="tl-actions" />

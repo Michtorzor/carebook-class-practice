@@ -8,6 +8,10 @@ import express from 'express'
 import {connectDB} from './config/db.js';
 import authRoute from './routes/authRoutes.js'
 import cors from "cors";
+import doctorRoutes from './routes/doctorRoutes.js';
+import appointmentRoutes from './routes/appointmentRoutes.js';
+import adminRoutes from './routes/adminRoutes.js';
+import paymentRoutes from './routes/paymentRoutes.js'
 
 
 
@@ -23,6 +27,18 @@ app.use(express.json());
 
 // This route handles all aunthentication and authorization
 app.use("/api/auth", authRoute);
+
+// This routebhandles all doctors endpoint
+app.use("/api/doctors", doctorRoutes);
+
+// This routes will handle all doctors appointment endpoint
+app.use("/api/appointments", appointmentRoutes);
+
+// This routes will handle all admin endpoints
+app.use("/api/admim", adminRoutes);
+
+// This routes will handle all payments endpoints
+app.use("/api/payments", paymentRoutes);
 
 // test home route
 app.get("/", (req, res) => res.json("Hello User"));

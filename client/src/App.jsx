@@ -9,12 +9,13 @@ import ResetPassword from './pages/ResetPassword'
 import DoctorProfile from './pages/DoctorProfile'
 import ForgotPassword from './pages/ForgotPassword'
 import HomePage from './pages/Home'
-import AdminDashboard from './pages/Dashboards/AdminDashboard'
+// import AdminDashboard from './pages/Dashboards/AdminDashboard'
 import  { PatientAppointments, PatientNotes, PatientOverview, PatientPayments } from './pages/Dashboards/PatientDashboard.jsx'
 import { DoctorEarnings, DoctorOverview, DoctorProfilePage, DoctorSchedule } from './pages/Dashboards/DoctorDashboard'
 import { useAuth } from './context/AuthContext'
 import ProtectedRoute  from "./components/ProtectedRoute"
 import DashboardLayout from './pages/Dashboards/layout/DashboardLayout.jsx'
+import Doctors from './pages/Doctors.jsx';
 
 
 function DashboardRedirect() {
@@ -42,6 +43,7 @@ return (
         {/*Wrap public pages with the shared Header and Footer components */}
         <Route element={<PublicLayout />}>
           <Route path='/' element={<HomePage />} />
+          <Route path='/doctors' element={<Doctors />} />
           <Route path='/login' element={<Login />} />
           <Route path='/register' element={<Register />} />
           <Route path='/forgot-password' element={<ForgotPassword />} />
