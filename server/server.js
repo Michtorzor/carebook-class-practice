@@ -35,7 +35,7 @@ app.use("/api/doctors", doctorRoutes);
 app.use("/api/appointments", appointmentRoutes);
 
 // This routes will handle all admin endpoints
-app.use("/api/admim", adminRoutes);
+app.use("/api/admin", adminRoutes);
 
 // This routes will handle all payments endpoints
 app.use("/api/payments", paymentRoutes);

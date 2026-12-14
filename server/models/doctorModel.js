@@ -22,7 +22,7 @@ const timeOffSchema = new mongoose.Schema(
 
 const doctorSchema = new mongoose.Schema(
     {
-        user: {type: mongoose.Schema.Types.ObjectId, ref: 'user', unique: true, sparse:true},
+        user: {type: mongoose.Schema.Types.ObjectId, ref: 'User', unique: true, sparse:true},
         name: {type: String, required: true, trim: true},
         specialty: {type: String, required: true, trim: true},
         bio: {type: String, default: '', trim: true},

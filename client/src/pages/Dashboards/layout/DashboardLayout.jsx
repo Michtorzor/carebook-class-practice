@@ -1,5 +1,5 @@
-import React from 'react'
-import { Link, NavLink, Outlet} from "react-router-dom"
+import React, { useEffect } from 'react'
+import { Link, NavLink, Outlet, useLocation} from "react-router-dom"
 import logo from "../../../assets/logo/logo.svg"
 import { useState } from 'react'
 import { IoMdMenu } from "react-icons/io";
@@ -19,6 +19,7 @@ import logoOnDark from "../../../assets/logo/logo-on-dark.svg"
 import { MdLogout } from "react-icons/md";
 import { useAuth } from '../../../context/AuthContext';
 import Avatar from '../../../components/Avatar';
+import { useFetch } from '../../../hooks/useFetch.js';
 
 
 
@@ -66,10 +67,23 @@ const ROLE_LABEL = {
     admin: "Administrator"
 }
 
-function DashboardLayout({ role }) {
+function DashboardLayout({role}) {
     const { user, logout } = useAuth();
     const [open, setOpen] = useState(false);
     const menu = ASIDEMENUS[role]
+    const {pathname} = useLocation();
+
+    // Admins see the counts
+    const stats = useFetch(role === "admin" ? "/admin/stats" : null);
+    const refetchedStats = stats.refetch;
+
+    // On each page change: Close the menu and refresh the counts
+    useEffect(() => {
+        setOpen(false);
+        if(role === "admin"){
+            return refetchedStats();
+        }
+    }, [pathname, role, refetchedStats]);
 
     return (
         <div className="dash">
@@ -111,8 +125,9 @@ function DashboardLayout({ role }) {
                     </button>
                 </div>
             </aside>
+            {open && <button type='button' className='dash-scrim' onClick={() => setOpen(false)} />}
             <main className="dash-main">
-                <Outlet />
+                <Outlet context={{refreshMenu: refetchedStats}}/>
             </main>
         </div>
 
