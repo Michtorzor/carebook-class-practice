@@ -280,13 +280,14 @@ header {
   margin: 0;
 }
 
-.feature.icon {
+.feature-icon {
   width: 45px;
   height: 45px;
   border-radius: 12px;
   display: grid;
   place-items: center;
   background-color: var(--info-bg);
+  border: 1px solid;
 }
 
 .see-all {
@@ -316,6 +317,21 @@ header {
 .doctor-tile:hover {
   border-color: var(--brand);
   box-sizing: 0 8px 20px rgba(23, 48, 45, 0.08);
+}
+
+.feature-icon.green{
+  background: var(--soft);
+  color: var(--brand);
+}
+
+.feature-icon.coral{
+  background: #fdeee9;
+  color: #c4532f;
+}
+
+.feature-icon.blue{
+  background: var(--info-bg);
+  color: var(--info);
 }
 
 .row {

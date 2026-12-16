@@ -42,8 +42,8 @@ function HomePage() {
         {
           FEATURES.map((feature) => (
             <div className="card feature" key={feature.id}>
-              <span className="feature-icon">
-                {feature.icon}
+            <span className={`feature-icon ${feature.tone}`}>
+                <feature.Icon size={22} />
               </span>
               <h3>{feature.title}</h3>
               <p className="muted">
